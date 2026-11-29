@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Glober.App/Glober.App.csproj" />
+  <Project Path="Glober.DataBuilder/Glober.DataBuilder.csproj" />
+  <Project Path="Glober.Shared/Glober.Shared.csproj" />
+</Solution>
