@@ -33,22 +33,36 @@ JsonSerializerOptions writeOptions = new JsonSerializerOptions
     WriteIndented = true,
     Converters = { new JsonStringEnumConverter() }
 };
-foreach (Country country in countries)
+foreach (Country c in countries)
 {
-    string combinedPath = Path.Combine(path, $"{country.Id}.json");
-    string countryJson = JsonSerializer.Serialize(country, writeOptions);
+    string combinedPath = Path.Combine(path, $"{c.Id}.json");
+    string countryJson = JsonSerializer.Serialize(c, writeOptions);
     File.WriteAllText(combinedPath, countryJson);
 }
 
+await DownloadFlags("h40", "Glober.App/Data/Flags/Small", countries, client);
+await DownloadFlags("h240", "Glober.App/Data/Flags/Large", countries, client);
 
-foreach(Country c in countries)
+foreach (Country c in countries)
 {
     Console.WriteLine($"{c.Id}, {c.Name}, {c.Type}");
 }
 
 return 0;
 
+static async Task DownloadFlags(string flagSize, string folder, List<Country> countries, HttpClient client)
+{
 
+    string flagsUrl = $"https://flagcdn.com/{flagSize}/";
+    Directory.CreateDirectory(folder);
+    foreach (Country c in countries)
+    {
+        string flagUrl = $"{flagsUrl}{c.Id}.png";
+        string flagPath = Path.Combine(folder, $"{c.Id}.png");
+        byte[] flagBytes = await client.GetByteArrayAsync(flagUrl);
+        await File.WriteAllBytesAsync(flagPath, flagBytes);
+    }
+}
 static CountryType GetCountryType(SourceCountry sourceCountry)
 {
     if (sourceCountry.Cca2 == "PS" || sourceCountry.Cca2 == "VA") return CountryType.Observer;
