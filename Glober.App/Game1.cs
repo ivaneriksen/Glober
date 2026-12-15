@@ -1,6 +1,10 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Glober.Shared;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
+using System.Collections.Generic;
+using System.IO;
 
 namespace Glober.App;
 
@@ -9,6 +13,9 @@ public class Game1 : Game
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
 
+    private List<Country> _countries;
+
+    private FlagStore _flags;
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -27,7 +34,13 @@ public class Game1 : Game
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-        // TODO: use this.Content to load your game content here
+        string countriesFolder = Path.Combine(AppContext.BaseDirectory, "Data", "Countries");
+        _countries = CountryLoader.LoadAll(countriesFolder);
+
+        // Visual check: Print the loaded countries to window
+        Window.Title = $"Loaded {_countries.Count} countries";
+
+        _flags = new FlagStore(GraphicsDevice, _countries);
     }
 
     protected override void Update(GameTime gameTime)
@@ -44,7 +57,11 @@ public class Game1 : Game
     {
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
-        // TODO: Add your drawing code here
+        // Draw the test flag
+        _spriteBatch.Begin();
+        _spriteBatch.Draw(_flags.GetLargeFlag("dk"), new Vector2(100, 100), Color.White);
+        _spriteBatch.Draw(_flags.GetSmallFlag("dk"), new Vector2(400, 400), Color.White);
+        _spriteBatch.End();
 
         base.Draw(gameTime);
     }
