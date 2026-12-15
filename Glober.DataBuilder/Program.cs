@@ -28,15 +28,11 @@ foreach (SourceCountry sourceCountry in sourceCountries)
 }
 string path = "Glober.App/Data/Countries";
 Directory.CreateDirectory(path);
-JsonSerializerOptions writeOptions = new JsonSerializerOptions 
-{
-    WriteIndented = true,
-    Converters = { new JsonStringEnumConverter() }
-};
+
 foreach (Country c in countries)
 {
     string combinedPath = Path.Combine(path, $"{c.Id}.json");
-    string countryJson = JsonSerializer.Serialize(c, writeOptions);
+    string countryJson = JsonSerializer.Serialize(c, JsonSettings.Options);
     File.WriteAllText(combinedPath, countryJson);
 }
 
