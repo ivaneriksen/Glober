@@ -13,13 +13,18 @@ public class Game1 : Game
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
     private SpriteFont _font;
-
+    private int _screenWidth;
+    private int _screenHeight;
     private List<Country> _countries;
     private QuestionGenerator _questionGenerator;
     private Question _currentQuestion;
+    private string _lastCorrectAnswer = string.Empty;
+    private Color _lastAnswerColor = Color.Green;
     private FlagStore _flags;
+    private ScoreTracker _scoreTracker = new();
 
     private KeyboardState _previousKeyboardState;
+    private MouseState _previousMouseState;
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -32,6 +37,9 @@ public class Game1 : Game
         _graphics.PreferredBackBufferWidth = 1280;
         _graphics.PreferredBackBufferHeight = 720;
         _graphics.ApplyChanges();
+
+        _screenWidth = _graphics.PreferredBackBufferWidth;
+        _screenHeight = _graphics.PreferredBackBufferHeight;
 
         base.Initialize();
     }
@@ -54,56 +62,91 @@ public class Game1 : Game
 
     protected override void Update(GameTime gameTime)
     {
+        //
+        // Mouse handling
+        //
+        MouseState mouseState = Mouse.GetState();
+        if (mouseState.LeftButton == ButtonState.Pressed && _previousMouseState.LeftButton == ButtonState.Released)
+        {
+            for (int i = 0; i < _currentQuestion.Options.Count; i++)
+            {
+                if (GetOptionBounds(i).Contains(mouseState.Position))
+                {
+                    Answer(i);
+                    break;
+                }
+            }
+        }
+
+        //
+        // Keyboard handling
+        //
         KeyboardState keyboardState = Keyboard.GetState();
-        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || keyboardState.IsKeyDown(Keys.Escape))
             Exit();
 
-        if (IsNewKeyPress(keyboardState, Keys.D1))
+        for (int i = 0; i < _currentQuestion.Options.Count; i++)
         {
-            Answer(0);
-        }
-        else if (IsNewKeyPress(keyboardState, Keys.D2))
-        {
-            Answer(1);
-        }
-        else if (IsNewKeyPress(keyboardState, Keys.D3))
-        {
-            Answer(2);
-        }
-        else if (IsNewKeyPress(keyboardState, Keys.D4))
-        {
-            Answer(3);
+            if (IsNewKeyPress(keyboardState, Keys.D1 + i))
+            {
+                Answer(i);
+                break;
+            }
         }
 
+        _previousMouseState = mouseState;
         _previousKeyboardState = keyboardState;
         base.Update(gameTime);
     }
 
     protected override void Draw(GameTime gameTime)
     {
-        GraphicsDevice.Clear(Color.CornflowerBlue);
+        GraphicsDevice.Clear(Color.Beige);
 
         // Draw
         _spriteBatch.Begin();
         // Draw the current question
         _spriteBatch.DrawString(_font, $"Which country is this?", new Vector2(100, 50), Color.Black);
         _spriteBatch.Draw(_flags.GetLargeFlag(_currentQuestion.CorrectCountry.Id), new Vector2(100, 100), Color.White);
+        // Draw the options
         for (int i = 0; i < _currentQuestion.Options.Count; i++)
         {
             var option = _currentQuestion.Options[i];
-            _spriteBatch.DrawString(_font, $"{i + 1}. {option.Name}", new Vector2(800, 120 + i * 50), Color.Black);
+            Rectangle optionBounds = GetOptionBounds(i);
+            _spriteBatch.DrawString(_font, $"{i + 1}. {option.Name}", new Vector2(optionBounds.X, optionBounds.Y), Color.Black);
         }
+        // Draw the last correct answer
+        if (!string.IsNullOrEmpty(_lastCorrectAnswer))
+        {
+            string lastAnswerText = "Last Correct Answer: ";
+            _spriteBatch.DrawString(_font, lastAnswerText, new Vector2(50, 20), Color.Black);
+            int stringLength = (int)_font.MeasureString(lastAnswerText).X;
+            _spriteBatch.DrawString(_font, $"{_lastCorrectAnswer}", new Vector2(50 + stringLength, 20), _lastAnswerColor);
+        }
+        // Draw the score
+        string scoreText = $"Score: {_scoreTracker.Correct}/{_scoreTracker.Answered}";
+        int scoreStringLength = (int)_font.MeasureString(scoreText).X;
+        _spriteBatch.DrawString(_font, scoreText, new Vector2(_screenWidth - scoreStringLength - 20, 20), Color.Black);
         _spriteBatch.End();
 
         base.Draw(gameTime);
     }
 
-    private bool Answer(int index)
+    private Rectangle GetOptionBounds(int index)
+    {
+        int x = 800;
+        int y = 120 + index * 50;
+        string optionText = $"{index + 1}. {_currentQuestion.Options[index].Name}";
+        Vector2 textSize = _font.MeasureString(optionText);
+        return new Rectangle(x, y, (int)textSize.X, (int)textSize.Y);
+    }
+    private void Answer(int index)
     {
         bool isCorrect = _currentQuestion.Options[index] == _currentQuestion.CorrectCountry;
-        Window.Title = isCorrect ? "Correct!" : "Incorrect!";
+        _lastAnswerColor = isCorrect ? Color.Green : Color.Red;
+        _lastCorrectAnswer = _currentQuestion.CorrectCountry.Name;
         _currentQuestion = _questionGenerator.Next();
-        return isCorrect;
+        _scoreTracker.Record(isCorrect);
     }
     private bool IsNewKeyPress(KeyboardState currentKeyboardState, Keys key)
     {

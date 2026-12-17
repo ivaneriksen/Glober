@@ -18,8 +18,7 @@ public class QuestionGenerator
     public Question Next()
     {
         List<Country> options = new();
-        options.Add(_countries[_rng.Next(_countries.Count)]);
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < 4; i++)
         {
             Country option;
             do
