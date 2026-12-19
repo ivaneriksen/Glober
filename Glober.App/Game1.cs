@@ -13,6 +13,7 @@ public class Game1 : Game
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
     private SpriteFont _font;
+    private SpriteFont _fontBold;
     private int _screenWidth;
     private int _screenHeight;
     private List<Country> _countries;
@@ -48,6 +49,7 @@ public class Game1 : Game
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _font = Content.Load<SpriteFont>("Font");
+        _fontBold = Content.Load<SpriteFont>("FontBold");
 
         string countriesFolder = Path.Combine(AppContext.BaseDirectory, "Data", "Countries");
         _countries = CountryLoader.LoadAll(countriesFolder);
@@ -121,14 +123,15 @@ public class Game1 : Game
             string lastAnswerText = "Last Correct Answer: ";
             _spriteBatch.DrawString(_font, lastAnswerText, new Vector2(50, 20), Color.Black);
             int stringLength = (int)_font.MeasureString(lastAnswerText).X;
-            _spriteBatch.DrawString(_font, $"{_lastCorrectAnswer}", new Vector2(50 + stringLength, 20), _lastAnswerColor);
+            _spriteBatch.DrawString(_fontBold, $"{_lastCorrectAnswer}", new Vector2(50 + stringLength, 20), _lastAnswerColor);
         }
         // Draw the score
         string scoreText = $"Score: {_scoreTracker.Correct}/{_scoreTracker.Answered}";
         int scoreStringLength = (int)_font.MeasureString(scoreText).X;
         _spriteBatch.DrawString(_font, scoreText, new Vector2(_screenWidth - scoreStringLength - 20, 20), Color.Black);
-        _spriteBatch.End();
 
+
+        _spriteBatch.End();
         base.Draw(gameTime);
     }
 
