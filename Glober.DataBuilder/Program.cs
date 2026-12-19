@@ -14,6 +14,14 @@ if (sourceCountries is null)
     Console.WriteLine("Error: sourceCountries is null!");
     return 1;
 }
+// print all subregions to console
+HashSet<string> subregions = new();
+foreach (SourceCountry sc in sourceCountries)
+{
+    if (!string.IsNullOrEmpty(sc.Subregion))
+        subregions.Add(sc.Subregion);
+}
+foreach (string s in subregions.Order()) Console.WriteLine(s);
 
 List<Country> countries = new List<Country>();
 foreach (SourceCountry sourceCountry in sourceCountries)
@@ -84,6 +92,7 @@ foreach (Country c in countries)
     File.WriteAllText(combinedPath, countryJson);
 }
 
+// print colonies that have flags of their owner
 foreach (Country c in countries)
 {
     if (c.FlagOf is not null)
@@ -107,7 +116,8 @@ static async Task DownloadFlags(string flagSize, string folder, List<Country> co
 }
 static Subregion? GetSubregion(SourceCountry s)
 {
-    return null;
+    if (string.IsNullOrEmpty(s.Subregion)) return null;
+    return Enum.Parse<Subregion>(s.Subregion.Replace(" ", "").Replace("-", ""), ignoreCase: true);
 }
 static Continent GetContinent(SourceCountry s) => (s.Region, s.Subregion) switch
 {

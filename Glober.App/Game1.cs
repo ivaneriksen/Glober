@@ -20,7 +20,7 @@ public class Game1 : Game
     private List<Country> _countries;
     private QuestionGenerator _questionGenerator;
     private Question _currentQuestion;
-    private Country _lastCorrectAnswer = null;
+    private Country _lastCorrectCountry = null;
     private Color _lastAnswerColor = Color.Green;
     private FlagStore _flags;
     private ScoreTracker _scoreTracker = new();
@@ -119,12 +119,12 @@ public class Game1 : Game
             _spriteBatch.DrawString(_font, $"{i + 1}. {option.Name}", new Vector2(optionBounds.X, optionBounds.Y), Color.Black);
         }
         // Draw the last correct answer
-        if (_lastCorrectAnswer is not null)
+        if (_lastCorrectCountry is not null)
         {
             string lastAnswerText = "Last Correct Answer: ";
             _spriteBatch.DrawString(_font, lastAnswerText, new Vector2(50, 20), Color.Black);
             int stringLength = (int)_font.MeasureString(lastAnswerText).X;
-            _spriteBatch.DrawString(_fontBold, $"{_lastCorrectAnswer.Name} in {GetContinentsString()}.", new Vector2(50 + stringLength, 20), _lastAnswerColor);
+            _spriteBatch.DrawString(_fontBold, $"{_lastCorrectCountry.Name} in {GetContinentsString()}.", new Vector2(50 + stringLength, 20), _lastAnswerColor);
         }
         // Draw the score
         string scoreText = $"Score: {_scoreTracker.Correct}/{_scoreTracker.Answered}";
@@ -137,14 +137,14 @@ public class Game1 : Game
     }
     private string GetContinentsString()
     {
-        string continents = _lastCorrectAnswer.Continents[0].ToString();
-        if (_lastCorrectAnswer.Continents.Count > 1)
+        string continents = _lastCorrectCountry.Continents[0].ToString();
+        if (_lastCorrectCountry.Continents.Count > 1)
         {
             continents += " (";
             string sep = "";
-            for (int i = 1; i < _lastCorrectAnswer.Continents.Count; i++)
+            for (int i = 1; i < _lastCorrectCountry.Continents.Count; i++)
             {
-                continents += sep + _lastCorrectAnswer.Continents[i];
+                continents += sep + _lastCorrectCountry.Continents[i];
                 sep = ", ";
             }
             continents += ")";
@@ -163,7 +163,7 @@ public class Game1 : Game
     {
         bool isCorrect = _currentQuestion.Options[index] == _currentQuestion.CorrectCountry;
         _lastAnswerColor = isCorrect ? Color.Green : Color.Red;
-        _lastCorrectAnswer = _currentQuestion.CorrectCountry;
+        _lastCorrectCountry = _currentQuestion.CorrectCountry;
         _currentQuestion = _questionGenerator.Next();
         _scoreTracker.Record(isCorrect);
     }
