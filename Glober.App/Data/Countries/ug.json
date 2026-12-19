@@ -1,6 +1,8 @@
 {
   "Id": "ug",
   "Name": "Uganda",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

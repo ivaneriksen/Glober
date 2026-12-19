@@ -1,6 +1,8 @@
 {
   "Id": "ga",
   "Name": "Gabon",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

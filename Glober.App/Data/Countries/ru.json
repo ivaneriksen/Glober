@@ -1,6 +1,9 @@
 {
   "Id": "ru",
   "Name": "Russia",
-  "Region": "Europe",
+  "Continents": [
+    "Europe",
+    "Asia"
+  ],
   "Type": "UNMember"
 }

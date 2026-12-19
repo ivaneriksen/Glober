@@ -1,6 +1,8 @@
 {
   "Id": "pr",
   "Name": "Puerto Rico",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

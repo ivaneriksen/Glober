@@ -2,6 +2,8 @@
   "Id": "mf",
   "Name": "Saint Martin",
   "FlagOf": "fr",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

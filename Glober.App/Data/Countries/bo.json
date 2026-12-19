@@ -1,6 +1,8 @@
 {
   "Id": "bo",
   "Name": "Bolivia",
-  "Region": "Americas",
+  "Continents": [
+    "SouthAmerica"
+  ],
   "Type": "UNMember"
 }

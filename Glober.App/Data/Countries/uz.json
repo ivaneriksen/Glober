@@ -1,6 +1,8 @@
 {
   "Id": "uz",
   "Name": "Uzbekistan",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

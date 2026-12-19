@@ -1,6 +1,8 @@
 {
   "Id": "hn",
   "Name": "Honduras",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "mg",
   "Name": "Madagascar",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

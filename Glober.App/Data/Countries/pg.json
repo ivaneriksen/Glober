@@ -1,6 +1,8 @@
 {
   "Id": "pg",
   "Name": "Papua New Guinea",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "UNMember"
 }

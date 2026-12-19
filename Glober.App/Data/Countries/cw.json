@@ -1,6 +1,8 @@
 {
   "Id": "cw",
   "Name": "Cura\u00E7ao",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

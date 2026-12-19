@@ -1,6 +1,8 @@
 {
   "Id": "md",
   "Name": "Moldova",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "li",
   "Name": "Liechtenstein",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "ua",
   "Name": "Ukraine",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

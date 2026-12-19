@@ -1,6 +1,8 @@
 {
   "Id": "to",
   "Name": "Tonga",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "UNMember"
 }

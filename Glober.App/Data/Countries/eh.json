@@ -1,6 +1,8 @@
 {
   "Id": "eh",
   "Name": "Western Sahara",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "Territory"
 }

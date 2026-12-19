@@ -1,6 +1,8 @@
 {
   "Id": "gs",
   "Name": "South Georgia",
-  "Region": "Antarctic",
+  "Continents": [
+    "Antarctic"
+  ],
   "Type": "Territory"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "et",
   "Name": "Ethiopia",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

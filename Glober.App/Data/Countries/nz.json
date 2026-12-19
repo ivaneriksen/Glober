@@ -1,6 +1,8 @@
 {
   "Id": "nz",
   "Name": "New Zealand",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "UNMember"
 }

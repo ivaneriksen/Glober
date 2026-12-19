@@ -1,6 +1,8 @@
 {
   "Id": "om",
   "Name": "Oman",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

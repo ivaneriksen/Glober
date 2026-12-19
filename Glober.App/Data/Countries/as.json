@@ -1,6 +1,8 @@
 {
   "Id": "as",
   "Name": "American Samoa",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "Territory"
 }

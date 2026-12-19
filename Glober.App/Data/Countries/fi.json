@@ -1,6 +1,8 @@
 {
   "Id": "fi",
   "Name": "Finland",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

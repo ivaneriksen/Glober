@@ -1,6 +1,8 @@
 {
   "Id": "fk",
   "Name": "Falkland Islands",
-  "Region": "Americas",
+  "Continents": [
+    "SouthAmerica"
+  ],
   "Type": "Territory"
 }

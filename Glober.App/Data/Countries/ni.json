@@ -1,6 +1,8 @@
 {
   "Id": "ni",
   "Name": "Nicaragua",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

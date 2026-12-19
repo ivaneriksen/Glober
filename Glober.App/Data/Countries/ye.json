@@ -1,6 +1,8 @@
 {
   "Id": "ye",
   "Name": "Yemen",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

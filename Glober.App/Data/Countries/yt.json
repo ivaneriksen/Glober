@@ -1,6 +1,8 @@
 {
   "Id": "yt",
   "Name": "Mayotte",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "Territory"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "is",
   "Name": "Iceland",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

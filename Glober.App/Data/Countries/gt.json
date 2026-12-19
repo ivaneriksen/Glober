@@ -1,6 +1,8 @@
 {
   "Id": "gt",
   "Name": "Guatemala",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

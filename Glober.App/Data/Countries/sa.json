@@ -1,6 +1,8 @@
 {
   "Id": "sa",
   "Name": "Saudi Arabia",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

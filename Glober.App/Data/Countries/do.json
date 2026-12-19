@@ -1,6 +1,8 @@
 {
   "Id": "do",
   "Name": "Dominican Republic",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

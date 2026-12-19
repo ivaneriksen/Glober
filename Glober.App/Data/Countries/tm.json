@@ -1,6 +1,8 @@
 {
   "Id": "tm",
   "Name": "Turkmenistan",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

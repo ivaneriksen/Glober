@@ -1,6 +1,8 @@
 {
   "Id": "cv",
   "Name": "Cape Verde",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

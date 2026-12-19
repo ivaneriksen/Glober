@@ -124,7 +124,7 @@ public class Game1 : Game
             string lastAnswerText = "Last Correct Answer: ";
             _spriteBatch.DrawString(_font, lastAnswerText, new Vector2(50, 20), Color.Black);
             int stringLength = (int)_font.MeasureString(lastAnswerText).X;
-            _spriteBatch.DrawString(_fontBold, $"{_lastCorrectAnswer.Name} ({_lastCorrectAnswer.Region})", new Vector2(50 + stringLength, 20), _lastAnswerColor);
+            _spriteBatch.DrawString(_fontBold, $"{_lastCorrectAnswer.Name} in {GetContinentsString()}.", new Vector2(50 + stringLength, 20), _lastAnswerColor);
         }
         // Draw the score
         string scoreText = $"Score: {_scoreTracker.Correct}/{_scoreTracker.Answered}";
@@ -135,7 +135,22 @@ public class Game1 : Game
         _spriteBatch.End();
         base.Draw(gameTime);
     }
-
+    private string GetContinentsString()
+    {
+        string continents = _lastCorrectAnswer.Continents[0].ToString();
+        if (_lastCorrectAnswer.Continents.Count > 1)
+        {
+            continents += " (";
+            string sep = "";
+            for (int i = 1; i < _lastCorrectAnswer.Continents.Count; i++)
+            {
+                continents += sep + _lastCorrectAnswer.Continents[i];
+                sep = ", ";
+            }
+            continents += ")";
+        }
+        return continents;
+    }
     private Rectangle GetOptionBounds(int index)
     {
         int x = 800;

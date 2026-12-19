@@ -1,6 +1,8 @@
 {
   "Id": "fm",
   "Name": "Micronesia",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "UNMember"
 }

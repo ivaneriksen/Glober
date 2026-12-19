@@ -1,6 +1,8 @@
 {
   "Id": "by",
   "Name": "Belarus",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

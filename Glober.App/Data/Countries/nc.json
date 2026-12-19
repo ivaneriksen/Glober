@@ -1,6 +1,8 @@
 {
   "Id": "nc",
   "Name": "New Caledonia",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "Territory"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "gm",
   "Name": "Gambia",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

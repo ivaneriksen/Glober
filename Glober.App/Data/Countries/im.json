@@ -1,6 +1,8 @@
 {
   "Id": "im",
   "Name": "Isle of Man",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "Territory"
 }

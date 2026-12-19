@@ -23,7 +23,8 @@ foreach (SourceCountry sourceCountry in sourceCountries)
         Id = sourceCountry.Cca2.ToLower(),
         Name = sourceCountry.Name.Common,
         Type = GetCountryType(sourceCountry),
-        Region = Enum.Parse<Region>(sourceCountry.Region, ignoreCase: true)
+        Continents = [GetContinent(sourceCountry)],
+        Subregion = GetSubregion(sourceCountry)
     });
 }
 
@@ -55,6 +56,21 @@ foreach (var (id, ownerId) in flagOfOverrides)
 {
     Country country = countries.First(c => c.Id == id);
     country.FlagOf = ownerId;
+}
+// Manual overrides: Countries that are part of more than one continent. Main continent at index 0
+Dictionary<string, List<Continent>> continentOverrides = new()
+{
+    { "ru", [Continent.Europe, Continent.Asia] },
+    { "tr", [Continent.Europe, Continent.Asia] },
+    { "kz", [Continent.Asia, Continent.Europe] },
+    { "az", [Continent.Asia, Continent.Europe] },
+    { "ge", [Continent.Asia, Continent.Europe] },
+    { "eg", [Continent.Africa, Continent.Asia] }
+};
+foreach (var (id, continents) in continentOverrides)
+{
+    Country country = countries.First(c => c.Id == id);
+    country.Continents = continents;
 }
 
 // Save countries to JSON files
@@ -89,6 +105,21 @@ static async Task DownloadFlags(string flagSize, string folder, List<Country> co
         await File.WriteAllBytesAsync(flagPath, flagBytes);
     }
 }
+static Subregion? GetSubregion(SourceCountry s)
+{
+    return null;
+}
+static Continent GetContinent(SourceCountry s) => (s.Region, s.Subregion) switch
+{
+    ("Africa", _) => Continent.Africa,
+    ("Antarctic", _) => Continent.Antarctic,
+    ("Asia", _) => Continent.Asia,
+    ("Europe", _) => Continent.Europe,
+    ("Oceania", _) => Continent.Oceania,
+    ("Americas", "South America") => Continent.SouthAmerica,
+    ("Americas", _) => Continent.NorthAmerica,
+    _ => throw new InvalidDataException($"Unknown region for {s.Name.Common}: {s.Region}")
+};
 static CountryType GetCountryType(SourceCountry sourceCountry)
 {
     if (sourceCountry.Cca2 == "PS" || sourceCountry.Cca2 == "VA") return CountryType.Observer;

@@ -1,6 +1,8 @@
 {
   "Id": "in",
   "Name": "India",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

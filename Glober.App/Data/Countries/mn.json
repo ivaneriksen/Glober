@@ -1,6 +1,8 @@
 {
   "Id": "mn",
   "Name": "Mongolia",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "kh",
   "Name": "Cambodia",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

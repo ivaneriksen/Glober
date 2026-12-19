@@ -1,6 +1,8 @@
 {
   "Id": "sn",
   "Name": "Senegal",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

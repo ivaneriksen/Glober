@@ -1,6 +1,8 @@
 {
   "Id": "sr",
   "Name": "Suriname",
-  "Region": "Americas",
+  "Continents": [
+    "SouthAmerica"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "nf",
   "Name": "Norfolk Island",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "Territory"
 }

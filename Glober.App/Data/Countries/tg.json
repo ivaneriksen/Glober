@@ -1,6 +1,8 @@
 {
   "Id": "tg",
   "Name": "Togo",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

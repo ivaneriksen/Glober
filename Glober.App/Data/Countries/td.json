@@ -1,6 +1,8 @@
 {
   "Id": "td",
   "Name": "Chad",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

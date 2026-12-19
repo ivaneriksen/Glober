@@ -1,6 +1,8 @@
 {
   "Id": "ne",
   "Name": "Niger",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

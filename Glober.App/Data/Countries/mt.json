@@ -1,6 +1,8 @@
 {
   "Id": "mt",
   "Name": "Malta",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

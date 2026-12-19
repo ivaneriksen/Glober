@@ -1,6 +1,8 @@
 {
   "Id": "gp",
   "Name": "Guadeloupe",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "aw",
   "Name": "Aruba",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

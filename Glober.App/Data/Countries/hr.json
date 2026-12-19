@@ -1,6 +1,8 @@
 {
   "Id": "hr",
   "Name": "Croatia",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

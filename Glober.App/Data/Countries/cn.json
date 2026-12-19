@@ -1,6 +1,8 @@
 {
   "Id": "cn",
   "Name": "China",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

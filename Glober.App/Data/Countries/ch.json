@@ -1,6 +1,8 @@
 {
   "Id": "ch",
   "Name": "Switzerland",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

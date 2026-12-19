@@ -1,6 +1,8 @@
 {
   "Id": "sm",
   "Name": "San Marino",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

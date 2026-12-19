@@ -1,6 +1,8 @@
 {
   "Id": "lc",
   "Name": "Saint Lucia",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

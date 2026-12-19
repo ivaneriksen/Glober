@@ -1,6 +1,8 @@
 {
   "Id": "bm",
   "Name": "Bermuda",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

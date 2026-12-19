@@ -1,6 +1,8 @@
 {
   "Id": "kp",
   "Name": "North Korea",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

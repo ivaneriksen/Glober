@@ -1,6 +1,8 @@
 {
   "Id": "fr",
   "Name": "France",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

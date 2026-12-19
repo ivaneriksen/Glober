@@ -1,6 +1,8 @@
 {
   "Id": "tl",
   "Name": "Timor-Leste",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

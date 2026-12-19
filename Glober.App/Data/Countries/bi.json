@@ -1,6 +1,8 @@
 {
   "Id": "bi",
   "Name": "Burundi",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

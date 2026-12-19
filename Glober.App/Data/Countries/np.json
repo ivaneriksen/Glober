@@ -1,6 +1,8 @@
 {
   "Id": "np",
   "Name": "Nepal",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

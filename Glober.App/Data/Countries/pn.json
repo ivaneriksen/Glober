@@ -1,6 +1,8 @@
 {
   "Id": "pn",
   "Name": "Pitcairn Islands",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "Territory"
 }

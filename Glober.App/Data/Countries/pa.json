@@ -1,6 +1,8 @@
 {
   "Id": "pa",
   "Name": "Panama",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

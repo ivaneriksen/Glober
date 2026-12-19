@@ -1,6 +1,8 @@
 {
   "Id": "kn",
   "Name": "Saint Kitts and Nevis",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

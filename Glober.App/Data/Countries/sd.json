@@ -1,6 +1,8 @@
 {
   "Id": "sd",
   "Name": "Sudan",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,9 @@
 {
   "Id": "tr",
   "Name": "T\u00FCrkiye",
-  "Region": "Asia",
+  "Continents": [
+    "Europe",
+    "Asia"
+  ],
   "Type": "UNMember"
 }

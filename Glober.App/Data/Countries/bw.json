@@ -1,6 +1,8 @@
 {
   "Id": "bw",
   "Name": "Botswana",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

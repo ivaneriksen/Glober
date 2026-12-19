@@ -1,6 +1,8 @@
 {
   "Id": "gw",
   "Name": "Guinea-Bissau",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

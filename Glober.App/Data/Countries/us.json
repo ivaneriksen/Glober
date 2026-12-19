@@ -1,6 +1,8 @@
 {
   "Id": "us",
   "Name": "United States",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

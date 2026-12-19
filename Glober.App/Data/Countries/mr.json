@@ -1,6 +1,8 @@
 {
   "Id": "mr",
   "Name": "Mauritania",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

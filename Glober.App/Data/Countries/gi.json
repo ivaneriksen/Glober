@@ -1,6 +1,8 @@
 {
   "Id": "gi",
   "Name": "Gibraltar",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "Territory"
 }

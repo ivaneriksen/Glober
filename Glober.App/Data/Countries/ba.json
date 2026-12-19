@@ -1,6 +1,8 @@
 {
   "Id": "ba",
   "Name": "Bosnia and Herzegovina",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

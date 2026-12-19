@@ -1,6 +1,8 @@
 {
   "Id": "fo",
   "Name": "Faroe Islands",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "Territory"
 }

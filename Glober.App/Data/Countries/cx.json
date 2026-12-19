@@ -1,6 +1,8 @@
 {
   "Id": "cx",
   "Name": "Christmas Island",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "Territory"
 }

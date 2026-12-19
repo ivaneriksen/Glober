@@ -1,6 +1,8 @@
 {
   "Id": "vu",
   "Name": "Vanuatu",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "UNMember"
 }

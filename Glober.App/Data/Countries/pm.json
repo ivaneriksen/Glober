@@ -1,6 +1,8 @@
 {
   "Id": "pm",
   "Name": "Saint Pierre and Miquelon",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

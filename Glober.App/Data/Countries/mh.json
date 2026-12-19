@@ -1,6 +1,8 @@
 {
   "Id": "mh",
   "Name": "Marshall Islands",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "UNMember"
 }

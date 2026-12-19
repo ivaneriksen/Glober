@@ -1,6 +1,8 @@
 {
   "Id": "lk",
   "Name": "Sri Lanka",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

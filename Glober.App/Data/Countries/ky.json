@@ -1,6 +1,8 @@
 {
   "Id": "ky",
   "Name": "Cayman Islands",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

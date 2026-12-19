@@ -1,6 +1,8 @@
 {
   "Id": "ax",
   "Name": "\u00C5land Islands",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "Territory"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "lu",
   "Name": "Luxembourg",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

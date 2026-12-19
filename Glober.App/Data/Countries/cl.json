@@ -1,6 +1,8 @@
 {
   "Id": "cl",
   "Name": "Chile",
-  "Region": "Americas",
+  "Continents": [
+    "SouthAmerica"
+  ],
   "Type": "UNMember"
 }

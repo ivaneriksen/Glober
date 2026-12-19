@@ -1,6 +1,8 @@
 {
   "Id": "cz",
   "Name": "Czechia",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

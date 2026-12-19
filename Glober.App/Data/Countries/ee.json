@@ -1,6 +1,8 @@
 {
   "Id": "ee",
   "Name": "Estonia",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

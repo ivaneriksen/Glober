@@ -1,6 +1,8 @@
 {
   "Id": "tn",
   "Name": "Tunisia",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

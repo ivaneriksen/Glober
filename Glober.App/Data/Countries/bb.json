@@ -1,6 +1,8 @@
 {
   "Id": "bb",
   "Name": "Barbados",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

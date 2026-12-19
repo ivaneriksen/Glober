@@ -1,6 +1,8 @@
 {
   "Id": "gu",
   "Name": "Guam",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "Territory"
 }

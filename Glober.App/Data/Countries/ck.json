@@ -1,6 +1,8 @@
 {
   "Id": "ck",
   "Name": "Cook Islands",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "Territory"
 }

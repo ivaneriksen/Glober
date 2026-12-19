@@ -1,6 +1,8 @@
 {
   "Id": "sz",
   "Name": "Eswatini",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

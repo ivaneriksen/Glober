@@ -1,6 +1,8 @@
 {
   "Id": "hk",
   "Name": "Hong Kong",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "Territory"
 }

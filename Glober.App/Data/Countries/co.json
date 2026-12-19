@@ -1,6 +1,8 @@
 {
   "Id": "co",
   "Name": "Colombia",
-  "Region": "Americas",
+  "Continents": [
+    "SouthAmerica"
+  ],
   "Type": "UNMember"
 }

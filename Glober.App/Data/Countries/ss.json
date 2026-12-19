@@ -1,6 +1,8 @@
 {
   "Id": "ss",
   "Name": "South Sudan",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

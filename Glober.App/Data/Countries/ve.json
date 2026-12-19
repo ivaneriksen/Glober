@@ -1,6 +1,8 @@
 {
   "Id": "ve",
   "Name": "Venezuela",
-  "Region": "Americas",
+  "Continents": [
+    "SouthAmerica"
+  ],
   "Type": "UNMember"
 }

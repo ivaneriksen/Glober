@@ -1,6 +1,8 @@
 {
   "Id": "ec",
   "Name": "Ecuador",
-  "Region": "Americas",
+  "Continents": [
+    "SouthAmerica"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "rw",
   "Name": "Rwanda",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

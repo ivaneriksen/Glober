@@ -1,6 +1,8 @@
 {
   "Id": "mq",
   "Name": "Martinique",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

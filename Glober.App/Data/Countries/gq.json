@@ -1,6 +1,8 @@
 {
   "Id": "gq",
   "Name": "Equatorial Guinea",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

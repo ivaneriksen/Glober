@@ -1,6 +1,8 @@
 {
   "Id": "bn",
   "Name": "Brunei",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

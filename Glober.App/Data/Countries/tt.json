@@ -1,6 +1,8 @@
 {
   "Id": "tt",
   "Name": "Trinidad and Tobago",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "xk",
   "Name": "Kosovo",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "Territory"
 }

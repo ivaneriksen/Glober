@@ -1,6 +1,8 @@
 {
   "Id": "mk",
   "Name": "North Macedonia",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "io",
   "Name": "British Indian Ocean Territory",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "Territory"
 }

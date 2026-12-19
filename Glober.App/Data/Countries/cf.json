@@ -1,6 +1,8 @@
 {
   "Id": "cf",
   "Name": "Central African Republic",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "sv",
   "Name": "El Salvador",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

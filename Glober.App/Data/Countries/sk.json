@@ -1,6 +1,8 @@
 {
   "Id": "sk",
   "Name": "Slovakia",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "py",
   "Name": "Paraguay",
-  "Region": "Americas",
+  "Continents": [
+    "SouthAmerica"
+  ],
   "Type": "UNMember"
 }

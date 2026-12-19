@@ -1,6 +1,8 @@
 {
   "Id": "sb",
   "Name": "Solomon Islands",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "UNMember"
 }

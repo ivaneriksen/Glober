@@ -1,6 +1,8 @@
 {
   "Id": "mo",
   "Name": "Macau",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "Territory"
 }

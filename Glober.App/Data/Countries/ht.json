@@ -1,6 +1,8 @@
 {
   "Id": "ht",
   "Name": "Haiti",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

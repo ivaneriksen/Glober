@@ -1,6 +1,8 @@
 {
   "Id": "cd",
   "Name": "DR Congo",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "gl",
   "Name": "Greenland",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

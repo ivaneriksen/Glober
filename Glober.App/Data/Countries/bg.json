@@ -1,6 +1,8 @@
 {
   "Id": "bg",
   "Name": "Bulgaria",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

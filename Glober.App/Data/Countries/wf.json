@@ -1,6 +1,8 @@
 {
   "Id": "wf",
   "Name": "Wallis and Futuna",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "Territory"
 }

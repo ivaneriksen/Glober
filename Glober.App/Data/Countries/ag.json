@@ -1,6 +1,8 @@
 {
   "Id": "ag",
   "Name": "Antigua and Barbuda",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

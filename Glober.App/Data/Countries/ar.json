@@ -1,6 +1,8 @@
 {
   "Id": "ar",
   "Name": "Argentina",
-  "Region": "Americas",
+  "Continents": [
+    "SouthAmerica"
+  ],
   "Type": "UNMember"
 }

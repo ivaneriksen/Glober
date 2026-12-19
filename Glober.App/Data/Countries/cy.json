@@ -1,6 +1,8 @@
 {
   "Id": "cy",
   "Name": "Cyprus",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

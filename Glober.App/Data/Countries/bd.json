@@ -1,6 +1,8 @@
 {
   "Id": "bd",
   "Name": "Bangladesh",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

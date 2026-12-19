@@ -1,6 +1,8 @@
 {
   "Id": "my",
   "Name": "Malaysia",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

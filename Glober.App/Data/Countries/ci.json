@@ -1,6 +1,8 @@
 {
   "Id": "ci",
   "Name": "Ivory Coast",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "fj",
   "Name": "Fiji",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "UNMember"
 }

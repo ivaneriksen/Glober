@@ -1,6 +1,8 @@
 {
   "Id": "va",
   "Name": "Vatican City",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "Observer"
 }

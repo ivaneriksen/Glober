@@ -1,6 +1,8 @@
 {
   "Id": "sc",
   "Name": "Seychelles",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "vc",
   "Name": "Saint Vincent and the Grenadines",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

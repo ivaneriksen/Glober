@@ -1,6 +1,8 @@
 {
   "Id": "al",
   "Name": "Albania",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

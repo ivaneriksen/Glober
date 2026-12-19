@@ -1,6 +1,8 @@
 {
   "Id": "gf",
   "Name": "French Guiana",
-  "Region": "Americas",
+  "Continents": [
+    "SouthAmerica"
+  ],
   "Type": "Territory"
 }

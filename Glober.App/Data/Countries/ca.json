@@ -1,6 +1,8 @@
 {
   "Id": "ca",
   "Name": "Canada",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

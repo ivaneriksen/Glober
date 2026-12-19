@@ -1,6 +1,8 @@
 {
   "Id": "mv",
   "Name": "Maldives",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

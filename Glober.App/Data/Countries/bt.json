@@ -1,6 +1,8 @@
 {
   "Id": "bt",
   "Name": "Bhutan",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

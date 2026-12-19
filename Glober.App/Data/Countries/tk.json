@@ -1,6 +1,8 @@
 {
   "Id": "tk",
   "Name": "Tokelau",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "Territory"
 }

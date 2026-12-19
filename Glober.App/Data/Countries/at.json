@@ -1,6 +1,8 @@
 {
   "Id": "at",
   "Name": "Austria",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

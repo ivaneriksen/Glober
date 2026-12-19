@@ -1,6 +1,8 @@
 {
   "Id": "ir",
   "Name": "Iran",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

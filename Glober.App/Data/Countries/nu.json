@@ -1,6 +1,8 @@
 {
   "Id": "nu",
   "Name": "Niue",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "Territory"
 }

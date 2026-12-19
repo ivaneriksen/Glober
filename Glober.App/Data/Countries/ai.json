@@ -1,6 +1,8 @@
 {
   "Id": "ai",
   "Name": "Anguilla",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

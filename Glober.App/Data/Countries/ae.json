@@ -1,6 +1,8 @@
 {
   "Id": "ae",
   "Name": "United Arab Emirates",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "bq",
   "Name": "Caribbean Netherlands",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

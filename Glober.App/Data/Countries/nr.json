@@ -1,6 +1,8 @@
 {
   "Id": "nr",
   "Name": "Nauru",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "UNMember"
 }

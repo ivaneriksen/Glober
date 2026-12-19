@@ -1,6 +1,8 @@
 {
   "Id": "gg",
   "Name": "Guernsey",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "Territory"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "je",
   "Name": "Jersey",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "Territory"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "ma",
   "Name": "Morocco",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

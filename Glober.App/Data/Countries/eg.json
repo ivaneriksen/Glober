@@ -1,6 +1,9 @@
 {
   "Id": "eg",
   "Name": "Egypt",
-  "Region": "Africa",
+  "Continents": [
+    "Africa",
+    "Asia"
+  ],
   "Type": "UNMember"
 }

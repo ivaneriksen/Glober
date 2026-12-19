@@ -1,6 +1,8 @@
 {
   "Id": "cm",
   "Name": "Cameroon",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

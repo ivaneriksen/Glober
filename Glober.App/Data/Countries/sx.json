@@ -1,6 +1,8 @@
 {
   "Id": "sx",
   "Name": "Sint Maarten",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

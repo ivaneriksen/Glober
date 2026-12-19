@@ -7,6 +7,6 @@ internal class SourceCountry
     public bool UnMember { get; set; }
     public required SourceName Name { get; set; }
     public required string Region { get; set; }
-
+    public string? Subregion { get; set; }
 }
 

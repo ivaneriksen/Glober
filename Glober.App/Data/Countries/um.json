@@ -2,6 +2,8 @@
   "Id": "um",
   "Name": "United States Minor Outlying Islands",
   "FlagOf": "us",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

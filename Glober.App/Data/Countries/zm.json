@@ -1,6 +1,8 @@
 {
   "Id": "zm",
   "Name": "Zambia",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "rs",
   "Name": "Serbia",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

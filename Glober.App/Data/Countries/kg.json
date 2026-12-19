@@ -1,6 +1,8 @@
 {
   "Id": "kg",
   "Name": "Kyrgyzstan",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

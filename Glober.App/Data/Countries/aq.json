@@ -1,6 +1,8 @@
 {
   "Id": "aq",
   "Name": "Antarctica",
-  "Region": "Antarctic",
+  "Continents": [
+    "Antarctic"
+  ],
   "Type": "Territory"
 }

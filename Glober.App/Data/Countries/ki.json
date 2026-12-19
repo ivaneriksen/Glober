@@ -1,6 +1,8 @@
 {
   "Id": "ki",
   "Name": "Kiribati",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "UNMember"
 }

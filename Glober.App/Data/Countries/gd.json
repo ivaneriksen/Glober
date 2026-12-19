@@ -1,6 +1,8 @@
 {
   "Id": "gd",
   "Name": "Grenada",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

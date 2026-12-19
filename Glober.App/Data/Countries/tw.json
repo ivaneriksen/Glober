@@ -1,6 +1,8 @@
 {
   "Id": "tw",
   "Name": "Taiwan",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "Territory"
 }

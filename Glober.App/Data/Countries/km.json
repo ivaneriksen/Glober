@@ -1,6 +1,8 @@
 {
   "Id": "km",
   "Name": "Comoros",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

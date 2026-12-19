@@ -1,6 +1,8 @@
 {
   "Id": "jm",
   "Name": "Jamaica",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

@@ -2,6 +2,8 @@
   "Id": "bv",
   "Name": "Bouvet Island",
   "FlagOf": "no",
-  "Region": "Antarctic",
+  "Continents": [
+    "Antarctic"
+  ],
   "Type": "Territory"
 }

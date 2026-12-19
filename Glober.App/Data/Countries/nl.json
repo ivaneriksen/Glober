@@ -1,6 +1,8 @@
 {
   "Id": "nl",
   "Name": "Netherlands",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

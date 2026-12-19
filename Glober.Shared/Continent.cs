@@ -1,12 +1,13 @@
 ﻿
 namespace Glober.Shared;
 
-public enum Region
+public enum Continent
 {
     Africa,
-    Americas,
     Antarctic,
     Asia,
     Europe,
-    Oceania
+    NorthAmerica,
+    Oceania,
+    SouthAmerica
 }

@@ -1,6 +1,8 @@
 {
   "Id": "bs",
   "Name": "Bahamas",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

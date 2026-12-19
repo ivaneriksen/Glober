@@ -1,6 +1,8 @@
 {
   "Id": "bz",
   "Name": "Belize",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

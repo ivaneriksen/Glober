@@ -1,6 +1,8 @@
 {
   "Id": "ms",
   "Name": "Montserrat",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

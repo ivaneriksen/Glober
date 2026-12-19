@@ -1,6 +1,8 @@
 {
   "Id": "mw",
   "Name": "Malawi",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

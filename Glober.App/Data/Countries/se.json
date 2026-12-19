@@ -1,6 +1,8 @@
 {
   "Id": "se",
   "Name": "Sweden",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

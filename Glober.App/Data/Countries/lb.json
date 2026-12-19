@@ -1,6 +1,8 @@
 {
   "Id": "lb",
   "Name": "Lebanon",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

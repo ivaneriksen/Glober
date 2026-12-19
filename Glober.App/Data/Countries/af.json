@@ -1,6 +1,8 @@
 {
   "Id": "af",
   "Name": "Afghanistan",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,8 @@
 {
   "Id": "ml",
   "Name": "Mali",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

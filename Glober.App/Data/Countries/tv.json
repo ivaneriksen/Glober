@@ -1,6 +1,8 @@
 {
   "Id": "tv",
   "Name": "Tuvalu",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "UNMember"
 }

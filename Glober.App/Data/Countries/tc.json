@@ -1,6 +1,8 @@
 {
   "Id": "tc",
   "Name": "Turks and Caicos Islands",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

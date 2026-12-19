@@ -1,6 +1,8 @@
 {
   "Id": "vg",
   "Name": "British Virgin Islands",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "Territory"
 }

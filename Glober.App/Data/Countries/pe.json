@@ -1,6 +1,8 @@
 {
   "Id": "pe",
   "Name": "Peru",
-  "Region": "Americas",
+  "Continents": [
+    "SouthAmerica"
+  ],
   "Type": "UNMember"
 }

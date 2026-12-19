@@ -1,6 +1,8 @@
 {
   "Id": "cr",
   "Name": "Costa Rica",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }

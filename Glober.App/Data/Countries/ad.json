@@ -1,6 +1,8 @@
 {
   "Id": "ad",
   "Name": "Andorra",
-  "Region": "Europe",
+  "Continents": [
+    "Europe"
+  ],
   "Type": "UNMember"
 }

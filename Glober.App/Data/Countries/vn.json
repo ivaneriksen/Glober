@@ -1,6 +1,8 @@
 {
   "Id": "vn",
   "Name": "Vietnam",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

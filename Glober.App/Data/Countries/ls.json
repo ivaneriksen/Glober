@@ -1,6 +1,8 @@
 {
   "Id": "ls",
   "Name": "Lesotho",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

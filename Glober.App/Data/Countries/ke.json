@@ -1,6 +1,8 @@
 {
   "Id": "ke",
   "Name": "Kenya",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

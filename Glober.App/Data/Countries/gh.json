@@ -1,6 +1,8 @@
 {
   "Id": "gh",
   "Name": "Ghana",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

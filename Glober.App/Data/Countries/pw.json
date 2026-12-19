@@ -1,6 +1,8 @@
 {
   "Id": "pw",
   "Name": "Palau",
-  "Region": "Oceania",
+  "Continents": [
+    "Oceania"
+  ],
   "Type": "UNMember"
 }

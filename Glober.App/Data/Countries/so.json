@@ -1,6 +1,8 @@
 {
   "Id": "so",
   "Name": "Somalia",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

@@ -1,6 +1,9 @@
 {
   "Id": "ge",
   "Name": "Georgia",
-  "Region": "Asia",
+  "Continents": [
+    "Asia",
+    "Europe"
+  ],
   "Type": "UNMember"
 }

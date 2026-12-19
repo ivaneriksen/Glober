@@ -1,6 +1,8 @@
 {
   "Id": "lr",
   "Name": "Liberia",
-  "Region": "Africa",
+  "Continents": [
+    "Africa"
+  ],
   "Type": "UNMember"
 }

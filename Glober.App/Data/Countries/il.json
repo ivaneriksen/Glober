@@ -1,6 +1,8 @@
 {
   "Id": "il",
   "Name": "Israel",
-  "Region": "Asia",
+  "Continents": [
+    "Asia"
+  ],
   "Type": "UNMember"
 }

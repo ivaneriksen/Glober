@@ -1,6 +1,8 @@
 {
   "Id": "cu",
   "Name": "Cuba",
-  "Region": "Americas",
+  "Continents": [
+    "NorthAmerica"
+  ],
   "Type": "UNMember"
 }
