@@ -9,6 +9,7 @@ public static class JsonSettings
     public static readonly JsonSerializerOptions Options = new JsonSerializerOptions
     {
         WriteIndented = true,
-        Converters = { new JsonStringEnumConverter() }
+        Converters = { new JsonStringEnumConverter() },
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
     };
 }

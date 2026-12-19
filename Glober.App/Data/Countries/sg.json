@@ -1,5 +1,6 @@
 {
   "Id": "sg",
   "Name": "Singapore",
+  "Region": "Asia",
   "Type": "UNMember"
 }

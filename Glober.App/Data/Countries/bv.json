@@ -1,5 +1,7 @@
 {
   "Id": "bv",
   "Name": "Bouvet Island",
+  "FlagOf": "no",
+  "Region": "Antarctic",
   "Type": "Territory"
 }

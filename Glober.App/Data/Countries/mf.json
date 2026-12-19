@@ -1,5 +1,7 @@
 {
   "Id": "mf",
   "Name": "Saint Martin",
+  "FlagOf": "fr",
+  "Region": "Americas",
   "Type": "Territory"
 }

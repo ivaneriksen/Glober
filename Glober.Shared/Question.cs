@@ -3,9 +3,9 @@ namespace Glober.Shared;
 
 public class Question
 {
-    public Country CorrectCountry;
+    public required Country CorrectCountry;
 
-    public List<Country> Options;
+    public required List<Country> Options;
 
 
 }

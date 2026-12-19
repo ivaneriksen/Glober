@@ -1,5 +1,6 @@
 {
   "Id": "gb",
   "Name": "United Kingdom",
+  "Region": "Europe",
   "Type": "UNMember"
 }

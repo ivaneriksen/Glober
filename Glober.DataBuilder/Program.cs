@@ -1,15 +1,14 @@
 ﻿using Glober.DataBuilder;
 using Glober.Shared;
+using System.Security.Cryptography;
 using System.Text.Json;
-using System.Text.Json.Serialization;
-
 
 HttpClient client = new HttpClient();
 
 string countriesUrl = "https://raw.githubusercontent.com/mledoze/countries/master/countries.json";
 string jsonSourceCountries = await client.GetStringAsync(countriesUrl);
 
-List<SourceCountry>? sourceCountries = JsonSerializer.Deserialize<List<SourceCountry>>(jsonSourceCountries, new JsonSerializerOptions { PropertyNameCaseInsensitive= true });
+List<SourceCountry>? sourceCountries = JsonSerializer.Deserialize<List<SourceCountry>>(jsonSourceCountries, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 if (sourceCountries is null)
 {
     Console.WriteLine("Error: sourceCountries is null!");
@@ -23,9 +22,42 @@ foreach (SourceCountry sourceCountry in sourceCountries)
     {
         Id = sourceCountry.Cca2.ToLower(),
         Name = sourceCountry.Name.Common,
-        Type = GetCountryType(sourceCountry)
+        Type = GetCountryType(sourceCountry),
+        Region = Enum.Parse<Region>(sourceCountry.Region, ignoreCase: true)
     });
 }
+
+
+await DownloadFlags("h40", "Glober.App/Data/Flags/Small", countries, client);
+await DownloadFlags("h240", "Glober.App/Data/Flags/Large", countries, client);
+
+// Check for duplicate flags
+Dictionary<string, string> ownerIdByFlagHash = new Dictionary<string, string>();
+foreach (Country c in countries.OrderBy(country => country.Type))
+{
+    string flagPath = Path.Combine("Glober.App/Data/Flags/Large", $"{c.Id}.png");
+    string hash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(flagPath)));
+    if (ownerIdByFlagHash.TryGetValue(hash, out string? ownerId))
+    {
+        c.FlagOf = ownerId;
+    }
+    else
+    {
+        ownerIdByFlagHash[hash] = c.Id;
+    }
+}
+// Manual overrides: flags that are officially identical but whose files differ
+Dictionary<string, string> flagOfOverrides = new()
+{
+    { "hm", "au" } // Heard Island uses Australia's flag, but flagcdn has a different blue
+};
+foreach (var (id, ownerId) in flagOfOverrides)
+{
+    Country country = countries.First(c => c.Id == id);
+    country.FlagOf = ownerId;
+}
+
+// Save countries to JSON files
 string path = "Glober.App/Data/Countries";
 Directory.CreateDirectory(path);
 
@@ -36,12 +68,10 @@ foreach (Country c in countries)
     File.WriteAllText(combinedPath, countryJson);
 }
 
-await DownloadFlags("h40", "Glober.App/Data/Flags/Small", countries, client);
-await DownloadFlags("h240", "Glober.App/Data/Flags/Large", countries, client);
-
 foreach (Country c in countries)
 {
-    Console.WriteLine($"{c.Id}, {c.Name}, {c.Type}");
+    if (c.FlagOf is not null)
+        Console.WriteLine($"{c.Id}, {c.Name}, {c.Type} -> {c.FlagOf}");
 }
 
 return 0;

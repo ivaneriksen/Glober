@@ -1,5 +1,7 @@
 {
   "Id": "um",
   "Name": "United States Minor Outlying Islands",
+  "FlagOf": "us",
+  "Region": "Americas",
   "Type": "Territory"
 }

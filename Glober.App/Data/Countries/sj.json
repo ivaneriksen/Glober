@@ -1,5 +1,7 @@
 {
   "Id": "sj",
   "Name": "Svalbard and Jan Mayen",
+  "FlagOf": "no",
+  "Region": "Europe",
   "Type": "Territory"
 }

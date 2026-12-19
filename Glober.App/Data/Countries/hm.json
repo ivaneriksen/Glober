@@ -1,5 +1,7 @@
 {
   "Id": "hm",
   "Name": "Heard Island and McDonald Islands",
+  "FlagOf": "au",
+  "Region": "Antarctic",
   "Type": "Territory"
 }

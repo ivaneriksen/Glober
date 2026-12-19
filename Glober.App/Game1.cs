@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace Glober.App;
 
@@ -19,7 +20,7 @@ public class Game1 : Game
     private List<Country> _countries;
     private QuestionGenerator _questionGenerator;
     private Question _currentQuestion;
-    private string _lastCorrectAnswer = string.Empty;
+    private Country _lastCorrectAnswer = null;
     private Color _lastAnswerColor = Color.Green;
     private FlagStore _flags;
     private ScoreTracker _scoreTracker = new();
@@ -53,7 +54,7 @@ public class Game1 : Game
 
         string countriesFolder = Path.Combine(AppContext.BaseDirectory, "Data", "Countries");
         _countries = CountryLoader.LoadAll(countriesFolder);
-        _questionGenerator = new QuestionGenerator(_countries, new Random());
+        _questionGenerator = new QuestionGenerator(_countries.Where(c => c.FlagOf is null).ToList(), new Random());
         _currentQuestion = _questionGenerator.Next();
 
         // Visual check: Print the loaded countries to window
@@ -118,12 +119,12 @@ public class Game1 : Game
             _spriteBatch.DrawString(_font, $"{i + 1}. {option.Name}", new Vector2(optionBounds.X, optionBounds.Y), Color.Black);
         }
         // Draw the last correct answer
-        if (!string.IsNullOrEmpty(_lastCorrectAnswer))
+        if (_lastCorrectAnswer is not null)
         {
             string lastAnswerText = "Last Correct Answer: ";
             _spriteBatch.DrawString(_font, lastAnswerText, new Vector2(50, 20), Color.Black);
             int stringLength = (int)_font.MeasureString(lastAnswerText).X;
-            _spriteBatch.DrawString(_fontBold, $"{_lastCorrectAnswer}", new Vector2(50 + stringLength, 20), _lastAnswerColor);
+            _spriteBatch.DrawString(_fontBold, $"{_lastCorrectAnswer.Name} ({_lastCorrectAnswer.Region})", new Vector2(50 + stringLength, 20), _lastAnswerColor);
         }
         // Draw the score
         string scoreText = $"Score: {_scoreTracker.Correct}/{_scoreTracker.Answered}";
@@ -147,7 +148,7 @@ public class Game1 : Game
     {
         bool isCorrect = _currentQuestion.Options[index] == _currentQuestion.CorrectCountry;
         _lastAnswerColor = isCorrect ? Color.Green : Color.Red;
-        _lastCorrectAnswer = _currentQuestion.CorrectCountry.Name;
+        _lastCorrectAnswer = _currentQuestion.CorrectCountry;
         _currentQuestion = _questionGenerator.Next();
         _scoreTracker.Record(isCorrect);
     }
