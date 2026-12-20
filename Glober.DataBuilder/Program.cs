@@ -75,18 +75,6 @@ foreach (var (id, continents) in continentOverrides)
     Country country = countries.First(c => c.Id == id);
     country.Continents = continents;
 }
-
-// Save countries to JSON files
-string path = "Glober.App/Data/Countries";
-Directory.CreateDirectory(path);
-
-foreach (Country c in countries)
-{
-    string combinedPath = Path.Combine(path, $"{c.Id}.json");
-    string countryJson = JsonSerializer.Serialize(c, JsonSettings.Options);
-    File.WriteAllText(combinedPath, countryJson);
-}
-
 // MAP
 string mapUrl = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_map_units.geojson";
 string jsonSourceMap = Encoding.UTF8.GetString(await DownloadCachedAsync(client, mapUrl, "cache/map_units.geojson"));
@@ -112,13 +100,45 @@ foreach (GeoFeature gf in sourceMap.Features)
         shapes.Add(gf);
     }
 }
+// Build and save one shape file per country
+string shapesPath = "Glober.App/Data/Shapes";
+Directory.CreateDirectory(shapesPath);
+
+foreach (Country c in countries)
+{
+    // Skip countries Natural Earth has no shape for (like um)
+    if (!geoCountries.TryGetValue(c.Id, out List<GeoFeature>? features))
+        continue;
+
+    // Turn all of the country's shapes into one set of triangles
+    CountryShape shape = MapBuilder.BuildShape(c.Id, features);
+
+    // Save compactly (no indentation), otherwise every number
+    // gets its own line and the files become huge
+    string shapeJson = JsonSerializer.Serialize(shape);
+    File.WriteAllText(Path.Combine(shapesPath, $"{c.Id}.json"), shapeJson);
+}
+
+
+// Save countries to JSON files
+string path = "Glober.App/Data/Countries";
+Directory.CreateDirectory(path);
+
+foreach (Country c in countries)
+{
+    string combinedPath = Path.Combine(path, $"{c.Id}.json");
+    string countryJson = JsonSerializer.Serialize(c, JsonSettings.Options);
+    File.WriteAllText(combinedPath, countryJson);
+}
+
+
 // check which countries are not in geocountries
 foreach (Country c in countries)
 {
     if (!geoCountries.ContainsKey(c.Id))
         Console.WriteLine($"{c.Id} is not in geoCountries");
 }
-    
+
 return 0;
 static async Task<byte[]> DownloadCachedAsync(HttpClient client, string url, string cacheFile)
 {

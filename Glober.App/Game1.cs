@@ -137,14 +137,14 @@ public class Game1 : Game
     }
     private string GetContinentsString()
     {
-        string continents = _lastCorrectCountry.Continents[0].ToString();
+        string continents = _lastCorrectCountry.Continents[0].ToDisplayName();
         if (_lastCorrectCountry.Continents.Count > 1)
         {
             continents += " (";
             string sep = "";
             for (int i = 1; i < _lastCorrectCountry.Continents.Count; i++)
             {
-                continents += sep + _lastCorrectCountry.Continents[i];
+                continents += sep + _lastCorrectCountry.Continents[i].ToDisplayName();
                 sep = ", ";
             }
             continents += ")";
