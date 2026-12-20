@@ -5,6 +5,8 @@ using System.Text.Json;
 
 HttpClient client = new HttpClient();
 
+
+// COUNTRIES
 string countriesUrl = "https://raw.githubusercontent.com/mledoze/countries/master/countries.json";
 string jsonSourceCountries = await client.GetStringAsync(countriesUrl);
 
@@ -14,6 +16,7 @@ if (sourceCountries is null)
     Console.WriteLine("Error: sourceCountries is null!");
     return 1;
 }
+/*
 // print all subregions to console
 HashSet<string> subregions = new();
 foreach (SourceCountry sc in sourceCountries)
@@ -22,7 +25,7 @@ foreach (SourceCountry sc in sourceCountries)
         subregions.Add(sc.Subregion);
 }
 foreach (string s in subregions.Order()) Console.WriteLine(s);
-
+*/
 List<Country> countries = new List<Country>();
 foreach (SourceCountry sourceCountry in sourceCountries)
 {
@@ -91,14 +94,47 @@ foreach (Country c in countries)
     string countryJson = JsonSerializer.Serialize(c, JsonSettings.Options);
     File.WriteAllText(combinedPath, countryJson);
 }
-
+/*
 // print colonies that have flags of their owner
 foreach (Country c in countries)
 {
     if (c.FlagOf is not null)
-        Console.WriteLine($"{c.Id}, {c.Name}, {c.Type} -> {c.FlagOf}");
+        Console.WriteLine($"{c.Id}, {c.Name}, {c.Type}, {c.Continents[0].ToDisplayName()} -> {c.FlagOf}");
 }
+*/
 
+// MAP
+string mapUrl = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_map_units.geojson";
+string jsonSourceMap = await client.GetStringAsync(mapUrl);
+
+GeoFeatureCollection? sourceMap = JsonSerializer.Deserialize<GeoFeatureCollection>(jsonSourceMap, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+if (sourceMap is null)
+{
+    Console.WriteLine("Error: sourceMap is null!");
+    return 1;
+}
+Console.WriteLine(sourceMap.Features.Count);
+Dictionary<string, List<GeoFeature>> geoCountries = new();
+foreach (GeoFeature gf in sourceMap.Features)
+{
+    string key = gf.Properties.IsoA2Eh.ToLower();
+    if (key != "-99")
+    {
+        if (!geoCountries.TryGetValue(key, out List<GeoFeature>? shapes))
+        {
+            shapes = new List<GeoFeature>();
+            geoCountries[key] = shapes;
+        }
+        shapes.Add(gf);
+    }
+}
+// check which countries are not in geocountries
+foreach (Country c in countries)
+{
+    if (!geoCountries.ContainsKey(c.Id))
+        Console.WriteLine($"{c.Id} is not in geoCountries");
+}
+    
 return 0;
 
 static async Task DownloadFlags(string flagSize, string folder, List<Country> countries, HttpClient client)
