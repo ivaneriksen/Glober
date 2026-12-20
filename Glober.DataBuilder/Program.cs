@@ -1,6 +1,7 @@
 ﻿using Glober.DataBuilder;
 using Glober.Shared;
 using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 
 HttpClient client = new HttpClient();
@@ -8,7 +9,7 @@ HttpClient client = new HttpClient();
 
 // COUNTRIES
 string countriesUrl = "https://raw.githubusercontent.com/mledoze/countries/master/countries.json";
-string jsonSourceCountries = await client.GetStringAsync(countriesUrl);
+string jsonSourceCountries = Encoding.UTF8.GetString(await DownloadCachedAsync(client, countriesUrl, "cache/countries.json"));
 
 List<SourceCountry>? sourceCountries = JsonSerializer.Deserialize<List<SourceCountry>>(jsonSourceCountries, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 if (sourceCountries is null)
@@ -16,16 +17,7 @@ if (sourceCountries is null)
     Console.WriteLine("Error: sourceCountries is null!");
     return 1;
 }
-/*
-// print all subregions to console
-HashSet<string> subregions = new();
-foreach (SourceCountry sc in sourceCountries)
-{
-    if (!string.IsNullOrEmpty(sc.Subregion))
-        subregions.Add(sc.Subregion);
-}
-foreach (string s in subregions.Order()) Console.WriteLine(s);
-*/
+
 List<Country> countries = new List<Country>();
 foreach (SourceCountry sourceCountry in sourceCountries)
 {
@@ -94,18 +86,10 @@ foreach (Country c in countries)
     string countryJson = JsonSerializer.Serialize(c, JsonSettings.Options);
     File.WriteAllText(combinedPath, countryJson);
 }
-/*
-// print colonies that have flags of their owner
-foreach (Country c in countries)
-{
-    if (c.FlagOf is not null)
-        Console.WriteLine($"{c.Id}, {c.Name}, {c.Type}, {c.Continents[0].ToDisplayName()} -> {c.FlagOf}");
-}
-*/
 
 // MAP
 string mapUrl = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_map_units.geojson";
-string jsonSourceMap = await client.GetStringAsync(mapUrl);
+string jsonSourceMap = Encoding.UTF8.GetString(await DownloadCachedAsync(client, mapUrl, "cache/map_units.geojson"));
 
 GeoFeatureCollection? sourceMap = JsonSerializer.Deserialize<GeoFeatureCollection>(jsonSourceMap, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 if (sourceMap is null)
@@ -136,6 +120,14 @@ foreach (Country c in countries)
 }
     
 return 0;
+static async Task<byte[]> DownloadCachedAsync(HttpClient client, string url, string cacheFile)
+{
+    if (File.Exists(cacheFile)) return await File.ReadAllBytesAsync(cacheFile);
+    byte[] bytes = await client.GetByteArrayAsync(url);
+    Directory.CreateDirectory(Path.GetDirectoryName(cacheFile)!);
+    await File.WriteAllBytesAsync(cacheFile, bytes);
+    return bytes;
+}
 
 static async Task DownloadFlags(string flagSize, string folder, List<Country> countries, HttpClient client)
 {
@@ -146,7 +138,8 @@ static async Task DownloadFlags(string flagSize, string folder, List<Country> co
     {
         string flagUrl = $"{flagsUrl}{c.Id}.png";
         string flagPath = Path.Combine(folder, $"{c.Id}.png");
-        byte[] flagBytes = await client.GetByteArrayAsync(flagUrl);
+        string cachePath = Path.Combine("cache", "flags", flagSize, $"{c.Id}.png");
+        byte[] flagBytes = await DownloadCachedAsync(client, flagUrl, cachePath);
         await File.WriteAllBytesAsync(flagPath, flagBytes);
     }
 }
