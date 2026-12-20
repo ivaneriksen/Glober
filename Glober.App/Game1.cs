@@ -18,26 +18,32 @@ public class Game1 : Game
     private int _screenWidth;
     private int _screenHeight;
     private List<Country> _countries;
+    private Dictionary<string, CountryShape> _shapes;
     private QuestionGenerator _questionGenerator;
     private Question _currentQuestion;
     private Country _lastCorrectCountry = null;
     private Color _lastAnswerColor = Color.Green;
     private FlagStore _flags;
     private ScoreTracker _scoreTracker = new();
+    private MapRenderer _map;
 
     private KeyboardState _previousKeyboardState;
     private MouseState _previousMouseState;
     public Game1()
     {
-        _graphics = new GraphicsDeviceManager(this);
+        _graphics = new GraphicsDeviceManager(this)
+        {
+            GraphicsProfile = GraphicsProfile.HiDef,
+            PreferMultiSampling = true
+        };
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
     }
 
     protected override void Initialize()
     {
-        _graphics.PreferredBackBufferWidth = 1280;
-        _graphics.PreferredBackBufferHeight = 720;
+        _graphics.PreferredBackBufferWidth = 1600;
+        _graphics.PreferredBackBufferHeight = 900;
         _graphics.ApplyChanges();
 
         _screenWidth = _graphics.PreferredBackBufferWidth;
@@ -54,11 +60,16 @@ public class Game1 : Game
 
         string countriesFolder = Path.Combine(AppContext.BaseDirectory, "Data", "Countries");
         _countries = CountryLoader.LoadAll(countriesFolder);
+        string shapesFolder = Path.Combine(AppContext.BaseDirectory, "Data", "Shapes");
+        _shapes = ShapeLoader.LoadAll(shapesFolder);
+
+        _map = new MapRenderer(GraphicsDevice, _shapes);
+
         _questionGenerator = new QuestionGenerator(_countries.Where(c => c.FlagOf is null).ToList(), new Random());
         _currentQuestion = _questionGenerator.Next();
 
         // Visual check: Print the loaded countries to window
-        Window.Title = $"Loaded {_countries.Count} countries";
+        Window.Title = $"Loaded {_countries.Count} countries and {_shapes.Count} shapes";
 
         _flags = new FlagStore(GraphicsDevice, _countries);
     }
@@ -104,7 +115,8 @@ public class Game1 : Game
 
     protected override void Draw(GameTime gameTime)
     {
-        GraphicsDevice.Clear(Color.Beige);
+        GraphicsDevice.Clear(Color.CornflowerBlue);
+        _map.Draw(GraphicsDevice);
 
         // Draw
         _spriteBatch.Begin();
