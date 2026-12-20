@@ -115,8 +115,21 @@ public class Game1 : Game
 
     protected override void Draw(GameTime gameTime)
     {
-        GraphicsDevice.Clear(Color.CornflowerBlue);
+        GraphicsDevice.Clear(Color.Beige);
+        // Remember the full-window viewport, so it can be restored afterwards
+        Viewport fullViewport = GraphicsDevice.Viewport;
+
+        // Map area: centered along the bottom edge of the window.
+        // Width is twice the height, matching the map's 2:1 proportions (360 by 180 degrees).
+        // Half the window height, limited by half the window width so the
+        // map never gets wider than the window (e.g. in a tall, narrow window).
+        int mapHeight = Math.Min(_screenHeight / 2, _screenWidth / 2);
+        int mapWidth = mapHeight * 2;
+        GraphicsDevice.Viewport = new Viewport((_screenWidth - mapWidth) / 2, _screenHeight - mapHeight, mapWidth, mapHeight);
         _map.Draw(GraphicsDevice);
+
+        // Back to the full window for the quiz text and flag
+        GraphicsDevice.Viewport = fullViewport;
 
         // Draw
         _spriteBatch.Begin();
@@ -165,7 +178,7 @@ public class Game1 : Game
     }
     private Rectangle GetOptionBounds(int index)
     {
-        int x = 800;
+        int x = _screenWidth / 2;  // options start at the horizontal center of the window
         int y = 120 + index * 50;
         string optionText = $"{index + 1}. {_currentQuestion.Options[index].Name}";
         Vector2 textSize = _font.MeasureString(optionText);

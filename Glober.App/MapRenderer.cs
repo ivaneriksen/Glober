@@ -25,6 +25,8 @@ internal class MapRenderer
     // One mesh per country, keyed by country Id (e.g. "dk")
     private readonly Dictionary<string, CountryMesh> _meshes = new();
 
+    private readonly CountryMesh _ocean;
+
     // BasicEffect is MonoGame's built-in shader: it tells the graphics card
     // how to draw. Two instances are used: one for the filled countries
     // (per-vertex colors) and one for the borders (a single fixed color).
@@ -34,6 +36,20 @@ internal class MapRenderer
 
     public MapRenderer(GraphicsDevice graphicsDevice, Dictionary<string, CountryShape> shapes)
     {
+        // The ocean: one rectangle covering the whole map (-180..180, -90..90),
+        // drawn underneath the countries. Uses the same coordinates as the countries,
+        // so it follows the camera when zooming and panning.
+        Color oceanColor = Color.Navy;
+        VertexPositionColor[] oceanVertices =
+        [
+            new(new Vector3(-180, -90, 0), oceanColor),
+            new(new Vector3( 180, -90, 0), oceanColor),
+            new(new Vector3( 180,  90, 0), oceanColor),
+            new(new Vector3(-180,  90, 0), oceanColor)
+        ];
+        int[] oceanIndices = [0, 1, 2, 0, 2, 3];   // two triangles forming the rectangle
+        _ocean = new CountryMesh(oceanVertices, oceanIndices, []);
+
         // Camera: maps the area x -180..180, y -90..90 (degrees) onto the viewport.
         // Arguments: left, right, bottom, top, near, far.
         // Bottom = 90 and top = -90 because y is stored as minus latitude.
@@ -93,6 +109,7 @@ internal class MapRenderer
 
     public void Draw(GraphicsDevice graphicsDevice)
     {
+        
         // Draw both sides of every triangle. By default the graphics card skips
         // triangles whose corners run in one direction (back-face culling, an
         // optimisation for 3D); flipping y in the camera would otherwise hide every country.
@@ -103,6 +120,12 @@ internal class MapRenderer
         foreach (EffectPass pass in _effect.CurrentTechnique.Passes)
         {
             pass.Apply();
+
+            // Ocean first, so the countries are drawn on top of it
+            graphicsDevice.DrawUserIndexedPrimitives(
+                PrimitiveType.TriangleList,
+                _ocean.Vertices, 0, _ocean.Vertices.Length,
+                _ocean.Indices, 0, _ocean.Indices.Length / 3);
 
             foreach (CountryMesh mesh in _meshes.Values)
             {
