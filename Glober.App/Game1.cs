@@ -91,7 +91,15 @@ public class Game1 : Game
                 }
             }
         }
+        if (mouseState.ScrollWheelValue - _previousMouseState.ScrollWheelValue > 0) _map.Zoom(1.2f);
+        else if (mouseState.ScrollWheelValue - _previousMouseState.ScrollWheelValue < 0) _map.Zoom(1 / 1.2f);
 
+        // Pan: left button held down in both this frame and the last = dragging
+        if (mouseState.LeftButton == ButtonState.Pressed && _previousMouseState.LeftButton == ButtonState.Pressed)
+        {
+            Point delta = mouseState.Position - _previousMouseState.Position;
+            _map.PanByPixels(delta.X, delta.Y, GetMapArea().Width);
+        }
         //
         // Keyboard handling
         //
@@ -119,13 +127,7 @@ public class Game1 : Game
         // Remember the full-window viewport, so it can be restored afterwards
         Viewport fullViewport = GraphicsDevice.Viewport;
 
-        // Map area: centered along the bottom edge of the window.
-        // Width is twice the height, matching the map's 2:1 proportions (360 by 180 degrees).
-        // Half the window height, limited by half the window width so the
-        // map never gets wider than the window (e.g. in a tall, narrow window).
-        int mapHeight = Math.Min(_screenHeight / 2, _screenWidth / 2);
-        int mapWidth = mapHeight * 2;
-        GraphicsDevice.Viewport = new Viewport((_screenWidth - mapWidth) / 2, _screenHeight - mapHeight, mapWidth, mapHeight);
+        GraphicsDevice.Viewport = new Viewport(GetMapArea());
         _map.Draw(GraphicsDevice);
 
         // Back to the full window for the quiz text and flag
@@ -159,6 +161,15 @@ public class Game1 : Game
 
         _spriteBatch.End();
         base.Draw(gameTime);
+    }
+
+    // The map's area on screen. Used by Draw (viewport) and Update (panning),
+    // so both always agree.
+    private Rectangle GetMapArea()
+    {
+        int mapHeight = Math.Min(_screenHeight / 2, _screenWidth / 2);
+        int mapWidth = mapHeight * 2;
+        return new Rectangle((_screenWidth - mapWidth) / 2, _screenHeight - mapHeight, mapWidth, mapHeight);
     }
     private string GetContinentsString()
     {
