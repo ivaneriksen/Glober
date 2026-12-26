@@ -152,25 +152,36 @@ internal class MapRenderer
                         mesh.Indices, 0, mesh.Indices.Length / 3);      // number of triangles
                 }
             }
-        }
-        // Pass 2: borders, drawn after the countries so they appear on top.
-        // GPU lines are always 1 pixel wide, regardless of zoom.
-        foreach (EffectPass pass in _outlineEffect.CurrentTechnique.Passes)
-        {
-            pass.Apply();
 
-            foreach (CountryMesh mesh in _meshes.Values)
+            // Pass 2: borders, drawn after the countries so they appear on top.
+            // GPU lines are always 1 pixel wide, regardless of zoom.
+            foreach (EffectPass pass in _outlineEffect.CurrentTechnique.Passes)
             {
-                // Tiny countries can end up with no outline; drawing zero lines throws
-                if (mesh.OutlineIndices.Length == 0)
-                    continue;
+                pass.Apply();
 
-                graphicsDevice.DrawUserIndexedPrimitives(
-                    PrimitiveType.LineList,                         // every 2 indices form one line
-                    mesh.Vertices, 0, mesh.Vertices.Length,
-                    mesh.OutlineIndices, 0, mesh.OutlineIndices.Length / 2);  // number of lines
+                foreach (CountryMesh mesh in _meshes.Values)
+                {
+                    // Tiny countries can end up with no outline; drawing zero lines throws
+                    if (mesh.OutlineIndices.Length == 0)
+                        continue;
+
+                    graphicsDevice.DrawUserIndexedPrimitives(
+                        PrimitiveType.LineList,                         // every 2 indices form one line
+                        mesh.Vertices, 0, mesh.Vertices.Length,
+                        mesh.OutlineIndices, 0, mesh.OutlineIndices.Length / 2);  // number of lines
+                }
             }
         }
+    }
+    public Vector2 ScreenToWorld(Point mousePosition, Rectangle mapArea)
+    {
+        float offsetX = mousePosition.X - mapArea.Center.X;
+        float offsetY = mousePosition.Y - mapArea.Center.Y;
+        float fractionX = offsetX / mapArea.Width;
+        float fractionY = offsetY / mapArea.Height;
+        float mapPointX = fractionX * (360f / _zoom) + _center.X;
+        float mapPointY = fractionY * (180f / _zoom) + _center.Y;
+        return new Vector2(mapPointX, mapPointY);
     }
     public void Pan(float dx, float dy)
     {
@@ -181,10 +192,13 @@ internal class MapRenderer
         _center.Y = Math.Clamp(_center.Y, -(90 - 90 / _zoom), 90 - 90 / _zoom);
         UpdateCamera();
     }
-    public void Zoom(float factor)
+    public void Zoom(Point mousePosition, Rectangle mapArea, float factor)
     {
+        Vector2 before = ScreenToWorld(mousePosition, mapArea);
         _zoom *= factor;
-        _zoom = Math.Clamp(_zoom, 1, 50);
+        _zoom = Math.Clamp(_zoom, 1, 300);
+        Vector2 after = ScreenToWorld(mousePosition, mapArea);
+        _center += before - after;
         Pan(0, 0);
     }
     private void UpdateCamera()
@@ -198,6 +212,35 @@ internal class MapRenderer
         Matrix projection = Matrix.CreateOrthographicOffCenter(left, right, bottom, top, 0, 1);
         _effect.Projection = projection;
         _outlineEffect.Projection = projection;
+    }
+    public string? FindCountryAt(Vector2 mapPoint)
+    {
+        if (mapPoint.X > 180) _center.X -= 360;
+        if (mapPoint.X < -180) _center.X += 360;
+        foreach (var (id, mesh) in _meshes)
+        {
+            // Every 3 indices form one triangle with corners a, b, c
+            for (int i = 0; i < mesh.Indices.Length; i += 3)
+            {
+                int ia = mesh.Indices[i];
+                Vector2 a = new Vector2(mesh.Vertices[ia].Position.X, mesh.Vertices[ia].Position.Y);
+                int ib = mesh.Indices[i + 1];
+                Vector2 b = new Vector2(mesh.Vertices[ib].Position.X, mesh.Vertices[ib].Position.Y);
+                int ic = mesh.Indices[i + 2];
+                Vector2 c = new Vector2(mesh.Vertices[ic].Position.X, mesh.Vertices[ic].Position.Y);
+
+                if (IsPointInTriangle(mapPoint, a, b, c)) return id;
+            }
+        }
+        return null;
+    }
+
+    private static bool IsPointInTriangle(Vector2 p, Vector2 a, Vector2 b, Vector2 c)
+    {
+        float sideAB = (b.X - a.X) * (p.Y - a.Y) - (b.Y - a.Y) * (p.X - a.X);
+        float sideBC = (c.X - b.X) * (p.Y - b.Y) - (c.Y - b.Y) * (p.X - b.X);
+        float sideCA = (a.X - c.X) * (p.Y - c.Y) - (a.Y - c.Y) * (p.X - c.X);
+        return (sideAB >= 0 && sideBC >= 0 && sideCA >= 0) || (sideAB <= 0 && sideBC <= 0 && sideCA <= 0);
     }
 
     // Finds the border edges of a triangle mesh.

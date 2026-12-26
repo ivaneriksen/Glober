@@ -12,20 +12,24 @@ namespace Glober.App;
 public class Game1 : Game
 {
     private GraphicsDeviceManager _graphics;
-    private SpriteBatch _spriteBatch;
-    private SpriteFont _font;
-    private SpriteFont _fontBold;
+    private SpriteBatch _spriteBatch = null!;
+    private SpriteFont _font = null!;
+    private SpriteFont _fontBold = null!;
     private int _screenWidth;
     private int _screenHeight;
-    private List<Country> _countries;
-    private Dictionary<string, CountryShape> _shapes;
-    private QuestionGenerator _questionGenerator;
-    private Question _currentQuestion;
-    private Country _lastCorrectCountry = null;
+    private List<Country> _countries = null!;
+    private Dictionary<string, CountryShape> _shapes = null!;
+    private QuestionGenerator _questionGenerator = null!;
+    private Question _currentQuestion = null!;
+    private Country? _lastCorrectCountry = null;
     private Color _lastAnswerColor = Color.Green;
-    private FlagStore _flags;
+    private FlagStore _flags = null!;
     private ScoreTracker _scoreTracker = new();
-    private MapRenderer _map;
+    private MapRenderer _map = null!;
+    private Point _clickPosition;
+    private int _clickTolerance = 5;
+    private float _zoomAmount = 1.4f;
+    private bool _isDragging = false;
 
     private KeyboardState _previousKeyboardState;
     private MouseState _previousMouseState;
@@ -80,8 +84,33 @@ public class Game1 : Game
         // Mouse handling
         //
         MouseState mouseState = Mouse.GetState();
-        if (mouseState.LeftButton == ButtonState.Pressed && _previousMouseState.LeftButton == ButtonState.Released)
+        Rectangle mapArea = GetMapArea();
+
+        // Button state changes between the previous frame and this one
+        bool justPressed = mouseState.LeftButton == ButtonState.Pressed &&
+                           _previousMouseState.LeftButton == ButtonState.Released;
+        bool justReleased = mouseState.LeftButton == ButtonState.Released &&
+                            _previousMouseState.LeftButton == ButtonState.Pressed;
+
+        // Positive when scrolling up, negative when scrolling down, 0 when not scrolling
+        int scrollDelta = mouseState.ScrollWheelValue - _previousMouseState.ScrollWheelValue;
+
+        
+        // A drag only starts when the button is pressed inside the map area,
+        // but continues even if the mouse leaves the map afterwards
+        if (justPressed && mapArea.Contains(mouseState.Position))
         {
+            _isDragging = true;
+            
+        }
+        else if (justReleased)
+        {
+            _isDragging = false;
+        }
+
+        if (justPressed)
+        {
+            _clickPosition = mouseState.Position;
             for (int i = 0; i < _currentQuestion.Options.Count; i++)
             {
                 if (GetOptionBounds(i).Contains(mouseState.Position))
@@ -91,15 +120,28 @@ public class Game1 : Game
                 }
             }
         }
-        if (mouseState.ScrollWheelValue - _previousMouseState.ScrollWheelValue > 0) _map.Zoom(1.2f);
-        else if (mouseState.ScrollWheelValue - _previousMouseState.ScrollWheelValue < 0) _map.Zoom(1 / 1.2f);
+        if (justReleased && mapArea.Contains(mouseState.Position) && 
+            Vector2.Distance(_clickPosition.ToVector2(), mouseState.Position.ToVector2()) < _clickTolerance)
+        {
+            string? countryId = _map.FindCountryAt(_map.ScreenToWorld(mouseState.Position, mapArea));
+            Window.Title = _countries.Find(c => c.Id == countryId)?.Name ?? "Ocean";
+        }
+        // Zoom toward the mouse pointer, only while the mouse is over the map
+        if (mapArea.Contains(mouseState.Position))
+        {
+            if (scrollDelta > 0) _map.Zoom(mouseState.Position, mapArea, _zoomAmount);
+            else if (scrollDelta < 0) _map.Zoom(mouseState.Position, mapArea, 1 / _zoomAmount);
+        }
 
-        // Pan: left button held down in both this frame and the last = dragging
-        if (mouseState.LeftButton == ButtonState.Pressed && _previousMouseState.LeftButton == ButtonState.Pressed)
+        // Pan: left button held down in both this frame and the last.
+        // The extra check avoids a jump on the first frame of a drag, where the
+        // previous mouse position is from before the button was pressed.
+        if (_isDragging && mouseState.LeftButton == ButtonState.Pressed && _previousMouseState.LeftButton == ButtonState.Pressed)
         {
             Point delta = mouseState.Position - _previousMouseState.Position;
-            _map.PanByPixels(delta.X, delta.Y, GetMapArea().Width);
+            _map.PanByPixels(delta.X, delta.Y, mapArea.Width);
         }
+
         //
         // Keyboard handling
         //
@@ -151,7 +193,7 @@ public class Game1 : Game
             string lastAnswerText = "Last Correct Answer: ";
             _spriteBatch.DrawString(_font, lastAnswerText, new Vector2(50, 20), Color.Black);
             int stringLength = (int)_font.MeasureString(lastAnswerText).X;
-            _spriteBatch.DrawString(_fontBold, $"{_lastCorrectCountry.Name} in {GetContinentsString()}.", new Vector2(50 + stringLength, 20), _lastAnswerColor);
+            _spriteBatch.DrawString(_fontBold, $"{_lastCorrectCountry.Name} in {GetContinentsString(_lastCorrectCountry)}.", new Vector2(50 + stringLength, 20), _lastAnswerColor);
         }
         // Draw the score
         string scoreText = $"Score: {_scoreTracker.Correct}/{_scoreTracker.Answered}";
@@ -162,7 +204,7 @@ public class Game1 : Game
         _spriteBatch.End();
         base.Draw(gameTime);
     }
-
+    
     // The map's area on screen. Used by Draw (viewport) and Update (panning),
     // so both always agree.
     private Rectangle GetMapArea()
@@ -171,16 +213,16 @@ public class Game1 : Game
         int mapWidth = mapHeight * 2;
         return new Rectangle((_screenWidth - mapWidth) / 2, _screenHeight - mapHeight, mapWidth, mapHeight);
     }
-    private string GetContinentsString()
+    private string GetContinentsString(Country country)
     {
-        string continents = _lastCorrectCountry.Continents[0].ToDisplayName();
-        if (_lastCorrectCountry.Continents.Count > 1)
+        string continents = country.Continents[0].ToDisplayName();
+        if (country.Continents.Count > 1)
         {
             continents += " (";
             string sep = "";
-            for (int i = 1; i < _lastCorrectCountry.Continents.Count; i++)
+            for (int i = 1; i < country.Continents.Count; i++)
             {
-                continents += sep + _lastCorrectCountry.Continents[i].ToDisplayName();
+                continents += sep + country.Continents[i].ToDisplayName();
                 sep = ", ";
             }
             continents += ")";
